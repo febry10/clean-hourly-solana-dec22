@@ -260,6 +260,10 @@ class Bot:
                 ema_s = st.ema_slow
                 if ema_f is None or ema_s is None or ema_f <= 0 or ema_s <= 0:
                     continue
+                # Guard: a zero/negative last close (missing or corrupt bar)
+                # would corrupt the bps maths below — skip the symbol.
+                if close <= 0:
+                    continue
                 disloc_bps = (close - ema_f) * BPS // int(ema_f)
                 r6 = st.ret_bars(6)
                 r24 = st.ret_bars(24)
